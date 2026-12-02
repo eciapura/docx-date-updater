@@ -7,5 +7,9 @@ docx-date-updater primarily uses the python-docx library to access and edit your
 A "run" refers to a stretch of characters that share the same formatting such as italicization, font, boldface, color, etc. Because this is where the formatting is stored for characters in the documents, it is the feature where the program places the replaced text to conserve the formatting.
 
 ## How To Use
+docx-date-updater is run through the command-line interface (CLI). As such, to run it, download the script to your machine, go to your terminal and type "python" (or "python3"), the path to the downloaded script, and the path to the folder containing all .docx files you wish to update.
+
+For example, on a MacOS machine with the both script and .docx files in the home directory, you would open your terminal and type: "python3 docx_date_updater.py /Users/janesmith/".
 
 ## Limitations
+docx-date-updater has some important limitations that are worth considering before use. First, the program only acts upon text in the document not embedded in tables, as the python-docx library handles texts in tables and paragraphs as separate objects. Secondly, the program in its current version only works on title case instances (i.e. "September" vs. "september" or "SEPTEMBER"); future revisions are intended to compensate for other cases. Lastly, because the program works by consolidating the updated text into the format of the matched paragraph's first run, extremely heterogeneous documents whose formatting varies widely intraparagraph may have their formatting merged into one format; relatively predictable and uniform documents common for formal documentation, such as those attached as examples, will not encounter this problem.
